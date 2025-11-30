@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Identity Wallet</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="navbar-brand"><i class="fas fa-fingerprint"></i> DigiID Wallet</div>
+    <div id="systemStatus" style="font-size: 0.9rem; color: #666;">
+      <i class="fas fa-spinner fa-spin"></i> Checking System...
+    </div>
+  </nav>
+
+  <main class="container">
+    
+    <!-- CARD 1: MANAGE IDENTITY -->
+    <div class="card">
+      <header style="text-align:center; margin-bottom:1rem;">
+        <h2 style="margin:0;">Manage Identity</h2>
+        <p class="subtitle" style="margin-top:5px; font-size:0.85rem;">Create New or Update Existing</p>
+      </header>
+      
+      <section id="identityForm">
+        <div class="form-group">
+          <label>Full Name:</label>
+          <input type="text" id="name" placeholder="Ex: John Doe">
+        </div>
+        <div class="form-group">
+          <label>Email Address:</label>
+          <input type="email" id="email" placeholder="Ex: john@example.com">
+        </div>
+        <div class="form-group">
+          <label>Metadata:</label>
+          <textarea id="metadata" rows="2" placeholder='{"dob": "1990-01-01"}'></textarea>
+        </div>
+
+        <div style="display: flex; gap: 10px;">
+          <button id="submitBtn" onclick="createIdentity()">
+            <i class="fas fa-plus-circle"></i> Create
+          </button>
+          <button id="updateBtn" onclick="updateIdentity()" style="background-color: #ff9800;">
+            <i class="fas fa-sync-alt"></i> Update
+          </button>
+        </div>
+
+        <div id="status" class="status-message"></div>
+      </section>
+    </div>
+
+    <!-- CARD 2: TOOLS -->
+    <div class="card">
+      <h2 style="border-bottom: 1px solid #eee; padding-bottom:10px; margin-bottom:15px; font-size:1.2rem;">
+        <i class="fas fa-tools"></i> Tools
+      </h2>
+      
+      <!-- A: Read from Blockchain -->
+      <div style="margin-bottom: 20px;">
+        <label><strong>Check Identity (Blockchain)</strong></label>
+        <div style="display:flex; gap:10px;">
+          <input type="text" id="verifyAddress" placeholder="Paste Wallet Address (0x...)" style="flex:1;">
+          <button onclick="verifyIdentity()" style="width:auto; background:#666;">Fetch</button>
+        </div>
+        <div id="verifyResult"></div>
+      </div>
+
+      <hr style="border:0; border-top:1px solid #eee; margin:20px 0;">
+
+      <!-- B: Decode QR Code -->
+      <div>
+        <label><strong>Verify QR Image</strong></label>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <input type="file" id="qrInput" accept="image/*">
+          <button onclick="decodeQR()" style="width:auto; background:#666;">Decode</button>
+        </div>
+        <div id="decodeResult" style="margin-top:10px; word-break:break-all;"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2025 Digital Identity Wallet.</p>
+  </footer>
+
+  <!-- POPUP MODAL FOR QR CODE -->
+  <div id="qrModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <div id="modalBody">
+        <!-- Content injected by JS -->
+      </div>
+    </div>
+  </div>
+</body>
+</html>
